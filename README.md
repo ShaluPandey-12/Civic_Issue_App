@@ -84,7 +84,9 @@ To get a local copy up and running, follow these simple steps.
    ```sh
    npm run dev
    ```
-   Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   Open http://localhost:3000 with your browser to see the result.
+
+   > **Tip:** If you modify environment variables or Firebase configuration files while the development server is running, restart the server to ensure the changes are applied correctly.
 
 ### Demo Accounts
 
