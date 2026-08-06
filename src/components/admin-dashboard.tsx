@@ -239,3 +239,5 @@ const IssueTable = ({ issues, workers, onAssign, getWorkerName }: { issues: Issu
           </Table>
     )
 }
+
+.catch(err => console.error("Promise.all failed:", err));
