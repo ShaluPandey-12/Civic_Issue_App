@@ -132,7 +132,7 @@ export function CameraCapture({ onPhotoTaken }: CameraCaptureProps) {
       );
   }
 
-  if (hasCameraPermission === false) {
+  if (hasCameraPermission !) {
     return (
       <Alert variant="destructive">
         <AlertTriangle className="h-4 w-4" />
