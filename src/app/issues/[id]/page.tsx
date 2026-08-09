@@ -27,12 +27,9 @@ export default function IssueDetailPage() {
         const fetchedIssue = await getIssueById(id);
         if (fetchedIssue) {
           setIssue(fetchedIssue);
-        } else {
-          notFound();
         }
       } catch (error) {
         console.error("Error fetching issue:", error);
-        notFound();
       } finally {
         setLoading(false);
       }
