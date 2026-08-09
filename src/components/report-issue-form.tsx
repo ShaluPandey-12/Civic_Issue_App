@@ -178,12 +178,16 @@ export function ReportIssueForm({
             return;
         }
 
-        const existingIssueData = allIssues.map(i => ({ 
-            id: i.id, 
-            title: i.title, 
-            description: i.description, 
-            location: i.location 
-        }));
+        // Only unresolved issues can be duplicates: a fixed issue can recur
+        // and should be reportable again.
+        const existingIssueData = allIssues
+            .filter(i => i.status !== 'Resolved')
+            .map(i => ({ 
+                id: i.id, 
+                title: i.title, 
+                description: i.description, 
+                location: i.location 
+            }));
 
         const duplicateResult = await detectDuplicateIssue({
             photoDataUri,
