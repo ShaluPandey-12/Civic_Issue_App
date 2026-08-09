@@ -30,7 +30,20 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-    const [language, setLanguage] = useState('en');
+    const [language, setLanguage] = useState(() => {
+        if (typeof window !== 'undefined') {
+            const stored = window.localStorage.getItem('civicsolve-language');
+            return stored && languages.some(l => l.code === stored) ? stored : 'en';
+        }
+        return 'en';
+    });
+
+    const handleSetLanguage = (lang: string) => {
+        setLanguage(lang);
+        if (typeof window !== 'undefined') {
+            window.localStorage.setItem('civicsolve-language', lang);
+        }
+    };
 
     const t = (key: string): string => {
         return translations[language]?.[key] || translations['en'][key] || key;
@@ -38,7 +51,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
     const value = useMemo(() => ({
         language,
-        setLanguage,
+        setLanguage: handleSetLanguage,
         t,
     }), [language]);
 
