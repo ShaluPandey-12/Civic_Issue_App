@@ -76,7 +76,7 @@ const slaStatusColors: Record<SlaStatus, string> = {
 
 
 export function IssueDetails({ issue }: { issue: Issue }) {
-  const { t } = useLanguage();
+  const { translateName } = useLanguage();
 
   return (
     <Card>
@@ -142,7 +142,7 @@ export function IssueDetails({ issue }: { issue: Issue }) {
                 <User className="h-4 w-4 mt-1" />
                 <div>
                     <p className="font-semibold">Reporter</p>
-                    <p className="text-muted-foreground">{t(issue.submittedBy.nameKey)}</p>
+                    <p className="text-muted-foreground">{translateName(issue.submittedBy.nameKey, issue.submittedBy.name)}</p>
                 </div>
             </div>
         </div>

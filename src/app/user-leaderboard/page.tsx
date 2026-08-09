@@ -39,7 +39,7 @@ export default function UserLeaderboardPage() {
   const [userStats, setUserStats] = useState<UserStats[]>([]);
   const [currentUserScore, setCurrentUserScore] = useState<number>(0);
   const [loading, setLoading] = useState(true);
-  const { t } = useLanguage();
+  const { t, translateName } = useLanguage();
   const { user } = useAuth();
 
   useEffect(() => {
@@ -216,11 +216,11 @@ export default function UserLeaderboardPage() {
                       <Avatar>
                         <AvatarImage src={stat.avatarUrl} />
                         <AvatarFallback>
-                          {t(stat.nameKey).charAt(0)}
+                          {translateName(stat.nameKey, stat.name).charAt(0)}
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <p className="font-semibold">{t(stat.nameKey)}</p>
+                        <p className="font-semibold">{translateName(stat.nameKey, stat.name)}</p>
                       </div>
                     </div>
                   </TableCell>
