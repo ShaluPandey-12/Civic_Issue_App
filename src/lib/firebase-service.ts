@@ -9,8 +9,13 @@ const getSlaStatus = (issue: Issue): SlaStatus => {
     if (issue.status === 'Resolved') {
         return 'On Time'; // Or could be based on resolution date vs deadline
     }
-    if (issue.slaStatus === 'Escalated' || issue.slaStatus === 'Extended') {
+    if (issue.slaStatus === 'Escalated') {
         return issue.slaStatus;
+    }
+    if (issue.slaStatus === 'Extended') {
+        // An extension buys 48 hours; once that extended deadline passes
+        // the issue has breached and is escalated (see extendSla).
+        return isAfter(new Date(), new Date(issue.slaDeadline)) ? 'Escalated' : 'Extended';
     }
 
     const now = new Date();
