@@ -116,7 +116,9 @@ export default function WorkerLeaderboardPage() {
              <Alert className="mb-6 bg-gradient-to-r from-yellow-100 to-amber-200 border-yellow-400 dark:from-yellow-900/50 dark:to-amber-800/50">
                 <Trophy className="h-5 w-5 text-yellow-600" />
                 <AlertTitle className="text-lg font-bold text-yellow-800 dark:text-yellow-300">{t('top_performer_title')}</AlertTitle>
-                <AlertDescription className="text-yellow-700 dark:text-yellow-400">{t('top_performer_desc')}</AlertDescription>
+                <AlertDescription className="text-yellow-700 dark:text-yellow-400">
+                    {t('top_performer_desc').replace('{{name}}', t(topPerformer.nameKey))}
+                </AlertDescription>
               </Alert>
            )}
           <Table>
