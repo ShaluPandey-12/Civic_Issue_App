@@ -15,9 +15,14 @@ const getSlaStatus = (issue: Issue): SlaStatus => {
 
     const now = new Date();
     const deadline = new Date(issue.slaDeadline);
-    const warningTime = subHours(deadline, 24); // 24 hours before deadline
+    // Warn in the last 24 hours of the SLA, but never before the issue was submitted,
+    // so a short 24-hour emergency SLA does not show 'At Risk' from the moment it is reported.
+    const submittedAt = new Date(issue.submittedAt);
+    const warningStart = isAfter(subHours(deadline, 24), submittedAt)
+        ? subHours(deadline, 24)
+        : submittedAt;
 
-    if (isBefore(now, warningTime)) {
+    if (isBefore(now, warningStart)) {
         return 'On Time';
     }
     if (isBefore(now, deadline)) {
