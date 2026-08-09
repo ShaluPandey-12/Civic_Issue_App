@@ -472,7 +472,7 @@ export let mockIssues: Issue[] = [
     category: 'Stray Animals & Public Health Hazards',
     status: 'In Progress',
     slaStatus: 'At Risk',
-    slaDeadline: addHours(subDays(now, 1), 24).toISOString(),
+    slaDeadline: addHours(now, 4).toISOString(),
     location: { lat: 28.6139, lng: 77.2090, city: 'Delhi' },
     imageUrl: 'https://picsum.photos/seed/dog1/600/400',
     imageHint: 'stray dog',
