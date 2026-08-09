@@ -377,7 +377,7 @@ export let mockIssues: Issue[] = [
     category: 'Parks, Trees & Environmental Concerns',
     status: 'In Progress',
     slaStatus: 'Escalated', // Escalated
-    slaDeadline: subHours(now, 4).toISOString(),
+    slaDeadline: addHours(subDays(now, 3), 48).toISOString(),
     location: { lat: 19.0760, lng: 72.8777, city: 'Mumbai' },
     imageUrl: 'https://picsum.photos/seed/shelter1/600/400',
     imageHint: 'bus stop',
