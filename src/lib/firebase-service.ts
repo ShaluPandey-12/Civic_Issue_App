@@ -116,16 +116,15 @@ export const updateIssueAssignment = async (issueId: string, workerId:string): P
     await new Promise(resolve => setTimeout(resolve, 500));
     console.log(`(Mock) Assigned issue ${issueId} to worker ${workerId}`);
     const issue = mockIssues.find(i => i.id === issueId);
-    if(issue) {
-        issue.assignedTo = workerId;
-        if(issue.status === 'Submitted') {
-            issue.status = 'In Progress';
-             issue.updates.push({
-                status: 'In Progress',
-                updatedAt: new Date().toISOString(),
-                description: 'A worker has been assigned to this issue.'
-            });
-        }
+    if(!issue) throw new Error("Issue not found");
+    issue.assignedTo = workerId;
+    if(issue.status === 'Submitted') {
+        issue.status = 'In Progress';
+         issue.updates.push({
+            status: 'In Progress',
+            updatedAt: new Date().toISOString(),
+            description: 'A worker has been assigned to this issue.'
+        });
     }
 };
 
