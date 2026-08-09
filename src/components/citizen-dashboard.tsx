@@ -37,6 +37,20 @@ const categoryDetails: { category: IssueCategory; icon: React.ReactNode; descrip
 ];
 
 
+const categoryLabelKeys: Record<IssueCategory, string> = {
+    'Garbage & Waste Management Problems': 'garbage',
+    'Water Supply Quality': 'water_supply',
+    'Drainage Issues': 'drainage',
+    'Roads, Footpaths & Infrastructure Damage': 'roads',
+    'Streetlights & Electricity Failures': 'streetlights',
+    'Parks, Trees & Environmental Concerns': 'parks',
+    'Illegal Constructions & Encroachments': 'illegal_constructions',
+    'Stray Animals & Public Health Hazards': 'stray_animals',
+    'Sanitation & Toiletry Issues': 'sanitation',
+    'Mosquito Control & Fogging': 'mosquito_control',
+};
+
+
 export function CitizenDashboard() {
   const { user } = useAuth();
   const router = useRouter();
@@ -113,7 +127,7 @@ export function CitizenDashboard() {
                         className="text-center p-4 rounded-lg border bg-card hover:bg-accent hover:text-accent-foreground transition-all flex flex-col items-center justify-center shadow-sm"
                     >
                         <div className="text-primary mb-2">{icon}</div>
-                        <h3 className="font-semibold text-sm">{t(category.split(' & ')[0].trim().toLowerCase().replace(/ /g, '_'))}</h3>
+                        <h3 className="font-semibold text-sm">{t(categoryLabelKeys[category])}</h3>
                         <p className="text-xs text-muted-foreground mt-1">{t(description.toLowerCase().replace(/, /g, '_').replace(/ /g, '_'))}</p>
                     </button>
                 ))}
