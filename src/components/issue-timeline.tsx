@@ -24,9 +24,11 @@ import {
 import { Textarea } from './ui/textarea';
 import { Input } from './ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { addIssueUpdate, extendSla } from '@/lib/firebase-service';
+import { addIssueUpdate, extendSla, getWorkers, updateIssueAssignment } from '@/lib/firebase-service';
+import type { Worker } from '@/lib/types';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useEffect } from 'react';
 
 
 const statusIcons: Record<string, React.ReactNode> = {
@@ -45,8 +47,11 @@ export function IssueTimeline({ issue, user }: { issue: Issue, user: AppUser | n
     }
     
     // An admin can update any issue to add remarks, change status, etc.
-    const canUpdate = user?.role === 'Admin' || user?.role === 'Head';
-    const canExtend = user?.role === 'Admin' && issue.slaStatus === 'Deadline Missed';
+    // A worker can update an issue assigned to them.
+    const canUpdate = user?.role === 'Admin' || user?.role === 'Head' ||
+        (user?.role === 'Worker' && issue.assignedTo === user.uid);
+    const canExtend = user?.role === 'Admin' && (issue.slaStatus === 'Deadline Missed' || issue.slaStatus === 'At Risk');
+    const canAssign = (user?.role === 'Admin' || user?.role === 'Head') && issue.status !== 'Resolved';
 
   return (
     <Card>
@@ -96,6 +101,9 @@ export function IssueTimeline({ issue, user }: { issue: Issue, user: AppUser | n
                     <Button variant="destructive" onClick={() => setIsExtending(true)}>Extend SLA</Button>
                 )}
             </div>
+        )}
+        {!isUpdating && !isExtending && canAssign && (
+            <AssignmentForm issueId={issue.id} currentWorkerId={issue.assignedTo} onUpdateAdded={handleUpdateAdded} />
         )}
         {isUpdating && <UpdateForm issueId={issue.id} onCancel={() => setIsUpdating(false)} onUpdateAdded={handleUpdateAdded} />}
         {isExtending && <ExtendSlaForm issueId={issue.id} onCancel={() => setIsExtending(false)} onUpdateAdded={handleUpdateAdded} />}
@@ -176,6 +184,70 @@ function UpdateForm({ issueId, onCancel, onUpdateAdded }: { issueId: string, onC
         </div>
     )
 }
+
+function AssignmentForm({ issueId, currentWorkerId, onUpdateAdded }: { issueId: string, currentWorkerId?: string, onUpdateAdded: () => void }) {
+    const [workers, setWorkers] = useState<Worker[]>([]);
+    const [selectedWorker, setSelectedWorker] = useState(currentWorkerId || '');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const { toast } = useToast();
+
+    useEffect(() => {
+        getWorkers().then(setWorkers).catch(() => setWorkers([]));
+    }, []);
+
+    const handleAssign = async () => {
+        if (!selectedWorker) {
+            toast({
+                variant: 'destructive',
+                title: 'No Worker Selected',
+                description: 'Please select a worker to assign.',
+            });
+            return;
+        }
+        setIsSubmitting(true);
+        try {
+            await updateIssueAssignment(issueId, selectedWorker);
+            toast({
+                title: 'Worker Assigned',
+                description: 'The issue has been assigned to the selected worker.',
+            });
+            onUpdateAdded();
+        } catch (error: any) {
+            toast({
+                variant: 'destructive',
+                title: 'Assignment Failed',
+                description: error.message || 'Could not assign the worker. Please try again.',
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    return (
+        <div className="p-4 border-t space-y-4">
+            <h4 className="font-semibold">Assign Worker</h4>
+            <div className="flex gap-2">
+                <Select value={selectedWorker} onValueChange={setSelectedWorker}>
+                    <SelectTrigger className="flex-1">
+                        <SelectValue placeholder="Select a worker..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {workers.map(worker => (
+                            <SelectItem key={worker.id} value={worker.id}>
+                                {worker.name}
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+                <Button onClick={handleAssign} disabled={isSubmitting || !workers.length}>
+                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Assign
+                </Button>
+            </div>
+        </div>
+    )
+}
+
 
 function ExtendSlaForm({ issueId, onCancel, onUpdateAdded }: { issueId: string, onCancel: () => void, onUpdateAdded: (issue: Issue) => void }) {
     const [reason, setReason] = useState('');
