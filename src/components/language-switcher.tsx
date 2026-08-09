@@ -10,21 +10,21 @@ import {
 } from '@/components/ui/popover';
 import { Globe, Check } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useLanguage } from '@/hooks/use-language';
-import { languages } from '@/hooks/use-language';
+import { useLanguage, languages, translateIn } from '@/hooks/use-language';
 
 
 export function LanguageSwitcher() {
     const [isOpen, setIsOpen] = useState(false);
-    const { language, setLanguage, t } = useLanguage();
+    const { language, setLanguage } = useLanguage();
     const { toast } = useToast();
 
     const handleLanguageChange = (langCode: string) => {
         setLanguage(langCode);
         setIsOpen(false);
+        const langName = languages.find(l => l.code === langCode)?.name;
         toast({
-            title: t('language_switched'),
-            description: `${t('language_set_to')} ${languages.find(l => l.code === langCode)?.name}.`,
+            title: translateIn(langCode, 'language_switched'),
+            description: `${translateIn(langCode, 'language_set_to')} ${langName}.`,
         });
     }
 

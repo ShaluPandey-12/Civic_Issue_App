@@ -21,6 +21,10 @@ const translations: Record<string, Record<string, string>> = {
     ur
 };
 
+export const translateIn = (lang: string, key: string): string => {
+    return translations[lang]?.[key] || translations['en'][key] || key;
+};
+
 interface LanguageContextType {
     language: string;
     setLanguage: (language: string) => void;
@@ -33,7 +37,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const [language, setLanguage] = useState('en');
 
     const t = (key: string): string => {
-        return translations[language]?.[key] || translations['en'][key] || key;
+        return translateIn(language, key);
     };
 
     const value = useMemo(() => ({
