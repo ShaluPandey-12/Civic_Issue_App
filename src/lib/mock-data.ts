@@ -297,7 +297,7 @@ export let mockIssues: Issue[] = [
     title: 'Broken streetlight',
     description: 'The streetlight at the corner of Elm St and Oak Ave is flickering and sometimes goes out completely.',
     category: 'Streetlights & Electricity Failures',
-    status: 'Submitted',
+    status: 'In Progress',
     slaStatus: 'On Time',
     slaDeadline: addHours(now, 40).toISOString(),
     location: { lat: 13.0827, lng: 80.2707, city: 'Chennai' },
