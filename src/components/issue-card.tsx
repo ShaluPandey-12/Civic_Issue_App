@@ -67,10 +67,9 @@ function SafeHydrate({ children }: { children: React.ReactNode }) {
 
 export function IssueCard({ issue, userRole = 'Citizen', isHighlighted = false }: IssueCardProps) {
   const getButtonText = () => {
-    if (userRole === 'Admin' || userRole === 'Head') {
-        return 'View Details';
+    if (userRole === 'Worker') {
+        return 'Update Progress';
     }
-    // Default for citizen
     return 'View Details';
   }
   
