@@ -157,7 +157,12 @@ export const extendSla = async (issueId: string, reason: string): Promise<Issue>
     const issue = mockIssues.find(i => i.id === issueId);
     if (!issue) throw new Error("Issue not found");
 
-    const newDeadline = addHours(new Date(issue.slaDeadline), 48);
+    // Capture the previous deadline before extending: if it had already
+    // passed, the extension alone no longer prevents a breach.
+    const previousDeadline = new Date(issue.slaDeadline);
+    const wasAlreadyExtended = issue.slaStatus === 'Extended';
+
+    const newDeadline = addHours(previousDeadline, 48);
     issue.slaDeadline = newDeadline.toISOString();
     issue.slaStatus = 'Extended';
 
@@ -168,9 +173,10 @@ export const extendSla = async (issueId: string, reason: string): Promise<Issue>
         isSlaUpdate: true,
     });
     
-    // Simulate escalation if already extended
+    // Escalate when the SLA was already extended once or the previous
+    // deadline had already passed at extension time.
     const now = new Date();
-    if(isAfter(now, newDeadline)) {
+    if (isAfter(now, previousDeadline) || wasAlreadyExtended) {
         issue.slaStatus = 'Escalated';
          issue.updates.push({
             status: issue.status,
