@@ -35,7 +35,9 @@ const baseSchema = z.object({
   }),
 });
 
-const citizenSchema = baseSchema.omit({ terms: true }); // No terms for citizen simple form
+const citizenSchema = baseSchema.omit({ terms: true }).extend({
+  mobileNumber: z.string().regex(/^\d{10}$/, 'Please enter a valid 10-digit mobile number.'),
+}); // Citizens log in with this number via OTP
 
 const adminSchema = baseSchema.extend({
   mobileNumber: z.string().regex(/^\d{10}$/, 'Please enter a valid 10-digit mobile number.'),
@@ -92,6 +94,7 @@ export function SignupForm({ role }: { role: UserRole }) {
         email: '',
         password: '',
         confirmPassword: '',
+        mobileNumber: '',
       } : {
         fullName: '',
         email: '',
@@ -154,6 +157,11 @@ export function SignupForm({ role }: { role: UserRole }) {
                 <FormItem><FormLabel>Confirm Password</FormLabel><FormControl><Input placeholder="Confirm your password" {...field} type="password" /></FormControl><FormMessage /></FormItem>
             )}/>
         </div>
+        {(role === 'Citizen') && (
+            <FormField control={form.control} name="mobileNumber" render={({ field }) => (
+                <FormItem><FormLabel>Mobile Number</FormLabel><FormControl><Input placeholder="10-digit mobile number for OTP login" {...field} inputMode="numeric" maxLength={10} /></FormControl><FormMessage /></FormItem>
+            )}/>
+        )}
 
         {/* Staff-only Fields */}
         {(role === 'Admin' || role === 'Head') && (
