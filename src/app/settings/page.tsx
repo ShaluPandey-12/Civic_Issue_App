@@ -18,11 +18,18 @@ import { useAuth } from '@/hooks/use-auth';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import Link from 'next/link';
 import { useLanguage } from '@/hooks/use-language';
+import { useState } from 'react';
 
 export default function SettingsPage() {
   const { setTheme } = useTheme();
   const { user } = useAuth();
   const { t } = useLanguage();
+  const [emailNotifications, setEmailNotifications] = useState(() =>
+    typeof window !== 'undefined' && window.localStorage.getItem('civicsolve-email-notifications') !== 'off'
+  );
+  const [pushNotifications, setPushNotifications] = useState(() =>
+    typeof window !== 'undefined' && window.localStorage.getItem('civicsolve-push-notifications') === 'on'
+  );
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">
@@ -105,7 +112,13 @@ export default function SettingsPage() {
                 {t('email_notifications_desc')}
               </p>
             </div>
-            <Switch defaultChecked />
+            <Switch
+              checked={emailNotifications}
+              onCheckedChange={(checked) => {
+                setEmailNotifications(checked);
+                window.localStorage.setItem('civicsolve-email-notifications', checked ? 'on' : 'off');
+              }}
+            />
           </div>
           <div className="flex items-center justify-between rounded-lg border p-3 shadow-sm">
             <div className="space-y-0.5">
@@ -114,7 +127,13 @@ export default function SettingsPage() {
                 {t('push_notifications_desc')}
               </p>
             </div>
-            <Switch />
+            <Switch
+              checked={pushNotifications}
+              onCheckedChange={(checked) => {
+                setPushNotifications(checked);
+                window.localStorage.setItem('civicsolve-push-notifications', checked ? 'on' : 'off');
+              }}
+            />
           </div>
         </CardContent>
       </Card>
