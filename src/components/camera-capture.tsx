@@ -15,20 +15,22 @@ export function CameraCapture({ onPhotoTaken }: CameraCaptureProps) {
   const { toast } = useToast();
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const cleanupStream = useCallback(() => {
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => track.stop());
     }
+    streamRef.current = null;
     if (videoRef.current) {
         videoRef.current.srcObject = null;
     }
     setStream(null);
-  }, [stream]);
+  }, []);
 
   const requestCameraPermission = useCallback(async () => {
     // Reset state for retries
@@ -58,6 +60,7 @@ export function CameraCapture({ onPhotoTaken }: CameraCaptureProps) {
     }
 
     if (mediaStream) {
+        streamRef.current = mediaStream;
         setStream(mediaStream);
         setHasCameraPermission(true);
     } else {
