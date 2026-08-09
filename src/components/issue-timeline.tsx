@@ -45,7 +45,9 @@ export function IssueTimeline({ issue, user }: { issue: Issue, user: AppUser | n
     }
     
     // An admin can update any issue to add remarks, change status, etc.
-    const canUpdate = user?.role === 'Admin' || user?.role === 'Head';
+    // A worker can update an issue assigned to them.
+    const canUpdate = user?.role === 'Admin' || user?.role === 'Head' ||
+        (user?.role === 'Worker' && issue.assignedTo === user.uid);
     const canExtend = user?.role === 'Admin' && issue.slaStatus === 'Deadline Missed';
 
   return (
