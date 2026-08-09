@@ -18,11 +18,16 @@ import { useAuth } from '@/hooks/use-auth';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import Link from 'next/link';
 import { useLanguage } from '@/hooks/use-language';
+import { useToast } from '@/hooks/use-toast';
+import { useState } from 'react';
 
 export default function SettingsPage() {
   const { setTheme } = useTheme();
-  const { user } = useAuth();
+  const { user, updateProfileName } = useAuth();
   const { t } = useLanguage();
+  const { toast } = useToast();
+  const [profileName, setProfileName] = useState(user?.name || '');
+  const [isSavingProfile, setIsSavingProfile] = useState(false);
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">
@@ -48,13 +53,32 @@ export default function SettingsPage() {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="name">{t('full_name')}</Label>
-            <Input id="name" defaultValue={user?.name || ''} />
+            <Input id="name" value={profileName} onChange={(e) => setProfileName(e.target.value)} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">{t('email')}</Label>
             <Input id="email" type="email" defaultValue={user?.email || ''} readOnly />
           </div>
-           <Button>{t('update_profile')}</Button>
+           <Button
+              disabled={isSavingProfile}
+              onClick={async () => {
+                setIsSavingProfile(true);
+                try {
+                  await updateProfileName(profileName);
+                  toast({ title: 'Profile Updated', description: 'Your name has been updated.' });
+                } catch (error: any) {
+                  toast({
+                    variant: 'destructive',
+                    title: 'Update Failed',
+                    description: error.message || 'Could not update your profile.',
+                  });
+                } finally {
+                  setIsSavingProfile(false);
+                }
+              }}
+            >
+              {t('update_profile')}
+            </Button>
         </CardContent>
       </Card>
 
