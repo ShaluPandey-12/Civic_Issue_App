@@ -7,7 +7,13 @@ import { addHours, isAfter, isBefore, subHours } from 'date-fns';
 // --- SLA CALCULATION ---
 const getSlaStatus = (issue: Issue): SlaStatus => {
     if (issue.status === 'Resolved') {
-        return 'On Time'; // Or could be based on resolution date vs deadline
+        const resolvedUpdate = [...issue.updates].reverse().find(u => u.status === 'Resolved');
+        if (resolvedUpdate) {
+            return isBefore(new Date(resolvedUpdate.updatedAt), new Date(issue.slaDeadline))
+                ? 'On Time'
+                : 'Deadline Missed';
+        }
+        return 'On Time';
     }
     if (issue.slaStatus === 'Escalated' || issue.slaStatus === 'Extended') {
         return issue.slaStatus;
