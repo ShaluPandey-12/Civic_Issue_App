@@ -74,7 +74,7 @@ export function SignupForm({ role }: { role: UserRole }) {
   
   const currentSchema = formSchemas[role as Exclude<UserRole, 'Worker'>] || citizenSchema;
 
-  const form = useForm({
+  const form = useForm<z.infer<typeof currentSchema>>({
     resolver: zodResolver(currentSchema.refine(
         (data) => {
             if ('password' in data && 'confirmPassword' in data) {
