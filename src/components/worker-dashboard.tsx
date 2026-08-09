@@ -38,7 +38,7 @@ export function WorkerDashboard({ user }: { user: AppUser }) {
     return <div>Loading your assigned tasks...</div>;
   }
 
-  const highPriorityIssues = assignedIssues.filter(i => i.category === 'Roads, Footpaths & Infrastructure Damage' || i.category === 'Streetlights & Electricity Failures');
+  const highPriorityIssues = assignedIssues.filter(i => i.isEmergency);
 
   return (
     <div className="grid gap-8">
