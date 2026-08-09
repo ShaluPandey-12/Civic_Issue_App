@@ -27,6 +27,7 @@ import { CivicSolveLogo } from '@/components/icons'
 import { useToast } from '@/hooks/use-toast'
 import { useState, useEffect } from 'react'
 import { Loader2 } from 'lucide-react'
+import type { Resolver } from 'react-hook-form'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import Link from 'next/link'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -44,6 +45,13 @@ const staffSchema = z.object({
 });
 
 type Role = 'Citizen' | 'Admin' | 'Head';
+
+type LoginFormValues = {
+    mobileNumber?: string;
+    otp?: string;
+    email?: string;
+    password?: string;
+};
 
 const roleCredentials: Record<Role, { identifier: string; description: string }> = {
     Citizen: {
@@ -74,8 +82,10 @@ export default function LoginPage() {
     }
   }, [user, authLoading, router]);
 
-  const form = useForm<any>({
-    resolver: undefined as any,
+  const form = useForm<LoginFormValues>({
+    resolver: zodResolver(
+      (activeTab === 'Citizen' ? citizenSchema : staffSchema) as z.ZodType<LoginFormValues>
+    ) as Resolver<LoginFormValues>,
     defaultValues: {
       email: roleCredentials.Admin.identifier,
       mobileNumber: roleCredentials.Citizen.identifier,
@@ -85,7 +95,7 @@ export default function LoginPage() {
   })
   
   const handleSendOtp = async () => {
-    const mobileNumber = form.getValues('mobileNumber');
+    const mobileNumber = form.getValues('mobileNumber') || '';
     const isValid = await form.trigger('mobileNumber');
     if (!isValid) return;
 
