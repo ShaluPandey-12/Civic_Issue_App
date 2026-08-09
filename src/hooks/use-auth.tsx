@@ -16,6 +16,7 @@ interface AuthContextType {
   loginWithOtp: (mobileNumber: string, otp: string) => Promise<void>;
   logout: () => Promise<void>;
   signUp: (email: string, pass: string, name: string, role: AppUser['role'], details?: any) => Promise<void>;
+  updateProfileName: (name: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -141,8 +142,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
 
+  const updateProfileName = async (name: string) => {
+    if (!user) return;
+    const trimmed = name.trim();
+    if (!trimmed) throw new Error('Name cannot be empty.');
+    const updated: AppUser = { ...user, name: trimmed };
+    const mock = mockUsers.find(u => u.uid === user.uid);
+    if (mock) mock.name = trimmed;
+    setUser(updated);
+    sessionStorage.setItem('user', JSON.stringify(updated));
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, sendOtp, loginWithOtp, logout, signUp }}>
+    <AuthContext.Provider value={{ user, loading, login, sendOtp, loginWithOtp, logout, signUp, updateProfileName }}>
       {children}
     </AuthContext.Provider>
   );
