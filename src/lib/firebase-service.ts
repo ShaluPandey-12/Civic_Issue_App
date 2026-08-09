@@ -76,7 +76,8 @@ export const addIssue = async (
 ): Promise<Issue> => {
     await new Promise(resolve => setTimeout(resolve, 1000));
     const now = new Date();
-    const slaDeadline = addHours(now, 48);
+    const slaHours = data.isEmergency ? 24 : 48;
+    const slaDeadline = addHours(now, slaHours);
     
     const newIssue: Issue = {
         id: `mock-${Date.now()}`,
@@ -100,7 +101,7 @@ export const addIssue = async (
             {
                 status: 'Submitted' as IssueStatus,
                 updatedAt: now.toISOString(),
-                description: 'Issue reported by citizen. A 48-hour resolution SLA has been initiated.'
+                description: `Issue reported by citizen. A ${slaHours}-hour resolution SLA has been initiated.`
             }
         ],
         isEmergency: data.isEmergency || false,
