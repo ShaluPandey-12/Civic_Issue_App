@@ -26,7 +26,7 @@ function AppContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   
   // Determine if the current page is a public-facing page
-  const isPublicPage = ['/', '/signup'].includes(pathname);
+  const isPublicPage = ['/', '/login', '/signup'].includes(pathname);
 
   if (loading && !isPublicPage) {
      return (
