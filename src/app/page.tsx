@@ -86,8 +86,13 @@ export default function LoginPage() {
   
   const handleSendOtp = async () => {
     const mobileNumber = form.getValues('mobileNumber');
-    const isValid = await form.trigger('mobileNumber');
-    if (!isValid) return;
+    // The form is shared across tabs and therefore has no resolver; run
+    // the citizen schema directly so invalid numbers are rejected here.
+    const parsed = citizenSchema.safeParse({ mobileNumber });
+    if (!parsed.success) {
+      form.setError('mobileNumber', { type: 'manual', message: 'Please enter a valid 10-digit mobile number.' });
+      return;
+    }
 
     setIsSubmitting(true);
     try {
