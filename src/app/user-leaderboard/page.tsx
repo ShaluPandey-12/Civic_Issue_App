@@ -25,6 +25,7 @@ import { useState, useEffect } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useLanguage } from '@/hooks/use-language';
 import { useAuth } from '@/hooks/use-auth';
+import { cn } from '@/lib/utils';
 
 type UserStats = {
   uid: string;
@@ -205,7 +206,7 @@ export default function UserLeaderboardPage() {
             </TableHeader>
             <TableBody>
               {userStats.map((stat, index) => (
-                <TableRow key={stat.uid} className={index < 3 ? 'bg-muted/50 font-bold' : ''}>
+               <TableRow key={stat.uid} className={cn(index < 3 ? 'bg-muted/50 font-bold' : '', stat.uid === user?.uid && 'ring-2 ring-primary/60')}>
                   <TableCell>
                     <div className="flex items-center justify-center">
                         {getRankNumber(index)}
