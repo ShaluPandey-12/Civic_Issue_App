@@ -27,6 +27,7 @@ import { useToast } from '@/hooks/use-toast';
 import { addIssueUpdate, extendSla } from '@/lib/firebase-service';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { SafeHydrate } from './safe-hydrate';
 
 
 const statusIcons: Record<string, React.ReactNode> = {
@@ -67,7 +68,9 @@ export function IssueTimeline({ issue, user }: { issue: Issue, user: AppUser | n
                       {update.isSlaUpdate ? 'SLA Update' : update.status}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                        {format(parseISO(update.updatedAt), 'MMM d, yyyy, h:mm a')}
+                        <SafeHydrate>
+                            {format(parseISO(update.updatedAt), 'MMM d, yyyy, h:mm a')}
+                        </SafeHydrate>
                     </p>
                 </div>
                 <p className="text-sm text-muted-foreground mt-1 italic">
