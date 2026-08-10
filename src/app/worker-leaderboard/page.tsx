@@ -93,7 +93,7 @@ export default function WorkerLeaderboardPage() {
     );
   };
   
-  const topPerformer = workerStats.length > 0 ? workerStats[0] : null;
+  const topPerformer = workerStats.length > 0 && workerStats[0].resolvedCount > 0 ? workerStats[0] : null;
 
   if (loading) {
     return <div>{t('loading_worker_leaderboard')}</div>;
