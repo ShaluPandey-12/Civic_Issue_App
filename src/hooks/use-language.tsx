@@ -25,6 +25,7 @@ interface LanguageContextType {
     language: string;
     setLanguage: (language: string) => void;
     t: (key: string) => string;
+    translateName: (key: string, fallback: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -36,10 +37,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         return translations[language]?.[key] || translations['en'][key] || key;
     };
 
+    // Names are stored twice: a translation key (for seed accounts) and a
+    // plain name (for accounts that signed up at runtime). Fall back to the
+    // plain name when the key has no translation entry.
+    const translateName = (key: string, fallback: string): string => {
+        const translated = t(key);
+        return translated === key ? fallback : translated;
+    };
+
     const value = useMemo(() => ({
         language,
         setLanguage,
         t,
+        translateName,
     }), [language]);
 
     return (

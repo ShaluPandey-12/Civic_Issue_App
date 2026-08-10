@@ -27,9 +27,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const { t } = useLanguage(); // Use language hook to translate names
 
   const getTranslatedUser = (user: AppUser): AppUser => {
+    const translated = t(user.nameKey);
     return {
       ...user,
-      name: t(user.nameKey),
+      // Newly registered users have no translation entry for their
+      // generated name key, so keep the plain name in that case.
+      name: translated === user.nameKey ? user.name : translated,
     };
   };
 
