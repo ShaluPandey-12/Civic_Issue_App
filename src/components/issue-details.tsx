@@ -29,18 +29,8 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format, parseISO } from 'date-fns';
-import { useState, useEffect } from 'react';
 import { useLanguage } from '@/hooks/use-language';
-
-// Component to prevent hydration mismatch for dates
-function SafeHydrate({ children }: { children: React.ReactNode }) {
-  const [isHydrated, setIsHydrated] = useState(false);
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
-  return isHydrated ? <>{children}</> : null;
-}
-
+import { SafeHydrate } from './safe-hydrate';
 
 const categoryIcons: Record<Issue['category'], React.ReactNode> = {
   'Garbage & Waste Management Problems': <Trash2 className="h-4 w-4" />,

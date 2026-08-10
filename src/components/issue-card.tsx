@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format, parseISO } from 'date-fns';
-import { useState, useEffect } from 'react';
+import { SafeHydrate } from './safe-hydrate';
 
 const categoryDetails: Record<Issue['category'], { icon: React.ReactNode, imageHint: string }> = {
   'Garbage & Waste Management Problems': { icon: <Trash2 className="h-4 w-4" />, imageHint: 'trash can' },
@@ -55,15 +55,6 @@ type IssueCardProps = {
   userRole?: UserRole;
   isHighlighted?: boolean;
 };
-
-// Component to prevent hydration mismatch for dates
-function SafeHydrate({ children }: { children: React.ReactNode }) {
-  const [isHydrated, setIsHydrated] = useState(false);
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
-  return isHydrated ? <>{children}</> : null;
-}
 
 export function IssueCard({ issue, userRole = 'Citizen', isHighlighted = false }: IssueCardProps) {
   const getButtonText = () => {
