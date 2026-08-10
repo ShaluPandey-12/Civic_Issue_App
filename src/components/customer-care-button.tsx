@@ -48,7 +48,7 @@ export function CustomerCareButton() {
                             <div key={label} className="flex justify-between items-center">
                                 <span className="font-medium text-sm">{label}</span>
                                 <Button asChild variant="link" className="p-0 h-auto">
-                                    <a href={`tel:${number.replace(/\s|\//g, '')}`}>{number}</a>
+                                    <a href={`tel:${number.split('/')[0].replace(/[^0-9+]/g, '')}`}>{number}</a>
                                 </Button>
                             </div>
                         ))}
