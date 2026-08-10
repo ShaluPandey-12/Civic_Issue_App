@@ -95,6 +95,16 @@ export function CameraCapture({ onPhotoTaken }: CameraCaptureProps) {
     if (videoRef.current && canvasRef.current) {
       const video = videoRef.current;
       const canvas = canvasRef.current;
+      // The camera stream can be attached before the first frame is
+      // decoded; drawing an empty (0x0) frame throws an exception.
+      if (!video.videoWidth || !video.videoHeight) {
+        toast({
+          variant: 'destructive',
+          title: 'Camera Not Ready',
+          description: 'The camera is still initializing. Please try again in a moment.',
+        });
+        return;
+      }
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
       const context = canvas.getContext('2d');
