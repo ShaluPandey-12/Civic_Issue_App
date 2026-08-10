@@ -251,7 +251,10 @@ export function ReportIssueForm({
   
   const photoInputId = `file-upload-${isEmergency ? 'emergency' : 'standard'}`;
   const isAiChecking = aiCheckStatus === 'checking';
-  const hasAiError = !!form.formState.errors.photoDataUri || isDuplicate;
+  // A suspected duplicate is a warning, not a blocker: the AI heuristic can
+  // be wrong, and blocking the submit leaves the reporter with no way out
+  // other than re-uploading the photo.
+  const hasAiError = !!form.formState.errors.photoDataUri;
 
   return (
     <>
