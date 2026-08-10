@@ -118,7 +118,7 @@ export function IssueCard({ issue, userRole = 'Citizen', isHighlighted = false }
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
             <div className="flex items-center gap-1.5">
                 {details.icon}
-                <span className="truncate">{issue.category.split('&')[0].trim()}</span>
+                <span className="truncate">{issue.category.split(',')[0].split('&')[0].trim()}</span>
             </div>
             <div className="flex items-center gap-1.5">
                 <MapPin className="h-4 w-4" />
