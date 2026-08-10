@@ -186,15 +186,15 @@ export const mockWorkers: Worker[] = [
 ];
 
 const citizens = mockUsers.filter(u => u.role === 'Citizen');
-const citizen1 = citizens[1]; 
-const citizen2 = citizens[2];
-const citizen3 = citizens[3];
-const citizen4 = citizens[4];
-const citizen5 = citizens[5];
-const citizen6 = citizens[6];
-const citizen7 = citizens[7];
-const citizen8 = citizens[8];
-const citizen9 = citizens[9];
+const citizen1 = citizens[0];
+const citizen2 = citizens[1];
+const citizen3 = citizens[2];
+const citizen4 = citizens[3];
+const citizen5 = citizens[4];
+const citizen6 = citizens[5];
+const citizen7 = citizens[6];
+const citizen8 = citizens[7];
+const citizen9 = citizens[8];
 
 
 export let mockIssues: Issue[] = [
