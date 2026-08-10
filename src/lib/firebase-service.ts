@@ -60,13 +60,23 @@ export const getIssueById = async (id: string): Promise<Issue | null> => {
 
 export const getIssuesByUser = async (userId: string): Promise<Issue[]> => {
     await new Promise(resolve => setTimeout(resolve, 500));
-    const issues = mockIssues.filter(issue => issue.submittedBy.uid === userId);
+    const issues = mockIssues
+        .filter(issue => issue.submittedBy.uid === userId)
+        .map(issue => ({
+            ...issue,
+            slaStatus: getSlaStatus(issue),
+        }));
     return issues.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
 }
 
 export const getIssuesByWorker = async (workerId: string): Promise<Issue[]> => {
     await new Promise(resolve => setTimeout(resolve, 500));
-    const issues = mockIssues.filter(issue => issue.assignedTo === workerId);
+    const issues = mockIssues
+        .filter(issue => issue.assignedTo === workerId)
+        .map(issue => ({
+            ...issue,
+            slaStatus: getSlaStatus(issue),
+        }));
     return issues.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
 }
 
