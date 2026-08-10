@@ -1,7 +1,7 @@
 
 'use client';
 
-import { createContext, useContext, useState, ReactNode, useMemo } from 'react';
+import { createContext, useContext, useState, ReactNode, useMemo, useEffect } from 'react';
 import en from '@/locales/en.json';
 import te from '@/locales/te.json';
 import hi from '@/locales/hi.json';
@@ -31,6 +31,12 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
     const [language, setLanguage] = useState('en');
+
+    // Keep the document language in sync with the active UI language so
+    // screen readers, translations and language-pickers work correctly.
+    useEffect(() => {
+        document.documentElement.lang = language;
+    }, [language]);
 
     const t = (key: string): string => {
         return translations[language]?.[key] || translations['en'][key] || key;
