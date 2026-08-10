@@ -49,6 +49,10 @@ export default function IssueDetailPage() {
     return notFound();
   }
 
+  const handleIssueUpdated = (updatedIssue: Issue) => {
+    setIssue(updatedIssue);
+  };
+
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
@@ -60,7 +64,7 @@ export default function IssueDetailPage() {
         </Button>
         <IssueDetails issue={issue} />
       </div>
-      <IssueTimeline issue={issue} user={user} />
+      <IssueTimeline issue={issue} user={user} onIssueUpdated={handleIssueUpdated} />
     </div>
   );
 }

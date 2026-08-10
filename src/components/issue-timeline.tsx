@@ -36,12 +36,12 @@ const statusIcons: Record<string, React.ReactNode> = {
   'SLA': <AlertTriangle className="h-5 w-5 text-red-500" />,
 };
 
-export function IssueTimeline({ issue, user }: { issue: Issue, user: AppUser | null }) {
+export function IssueTimeline({ issue, user, onIssueUpdated }: { issue: Issue, user: AppUser | null, onIssueUpdated: (issue: Issue) => void }) {
     const [isUpdating, setIsUpdating] = useState(false);
     const [isExtending, setIsExtending] = useState(false);
 
-    const handleUpdateAdded = () => {
-        window.location.reload();
+    const handleUpdateAdded = (updatedIssue: Issue) => {
+        onIssueUpdated(updatedIssue);
     }
     
     // An admin can update any issue to add remarks, change status, etc.
